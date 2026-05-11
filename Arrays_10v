@@ -1,0 +1,39 @@
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    setlocale(LC_ALL, "Russian");
+    const int N = 10;
+    int arr[N];
+    srand(time(0));
+    int i;
+    for (i = 0; i < N; i++) {
+        arr[i] = rand();
+    }
+    cout << "Массив: \n";
+    for (i = 0; i < N; i++) cout << arr[i] << "\n";
+
+    int j, t;
+    for (i = 0; i < N - 1; i++) {
+        for (j = 0; j < N - 1 - i; j++) {
+            if
+                (arr[j] < arr[j+1]) {
+                t = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j + 1] = t;
+            }
+        }
+    }
+
+    cout << "\n";
+    cout << "Отсортированный массив по убыванию:\n ";
+    for (t = 0; t < N; t++) cout << arr[t] << ' ';
+
+    cout << "\n";
+    int M = 6;
+    cout << "\n" << M << " максимальных чисел массива: \n ";
+    for (t = 0; t < M; t++) cout << arr[t] << ' ';
+    cout << "\n";
+    }
+
