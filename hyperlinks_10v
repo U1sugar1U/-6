@@ -1,0 +1,61 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main()
+{
+    setlocale(LC_ALL, "Russian");
+    string s = R"(https://www.susu.ru/ru
+https://ya.ru/?npr=1&utm_referrer=https%3A%2F%2Fyandex.ru%2F
+http://web-archive.com)";
+    int pos = 0;
+    int pos1, pos2;
+    int start, end;
+
+    while (pos < s.length())
+    {
+        pos1 = s.find("https://", pos);
+        pos2 = s.find("http://", pos);
+
+        if (pos1 == string::npos && pos2 == string::npos)
+        {
+            pos = s.length();
+        }
+        else
+        {
+            if (pos1 != string::npos && pos2 != string::npos)
+            {
+                if (pos1 < pos2)
+                    start = pos1;
+                else
+                    start = pos2;
+            }
+            else
+            {
+                if (pos1 != string::npos)
+                    start = pos1;
+                else
+                    start = pos2;
+            }
+
+            end = start;
+
+            while (end < s.length() &&
+                s[end] != ' ' &&
+                s[end] != '\n' &&
+                s[end] != '"' &&
+                s[end] != '\'' &&
+                s[end] != '<' &&
+                s[end] != '>')
+            {
+                end++;
+            }
+
+            cout << s.substr(start, end - start) << "\n";
+
+            pos = end;
+        }
+    }
+
+    return 0;
+}
